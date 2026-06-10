@@ -40,12 +40,16 @@
 
     #canvas-wrapper {
       position: relative;
+      width: min(400px, 96vw);
     }
 
     canvas {
       display: block;
+      width: 100%;
+      height: auto;
       border: 2px solid #2a2a2a;
       background: #111;
+      touch-action: none;
     }
 
     #overlay {
@@ -283,16 +287,16 @@ document.addEventListener('keydown', e => {
 // Controlli touch per smartphone
 let touchStartX = 0, touchStartY = 0;
 
-canvas.addEventListener('touchstart', e => {
+document.addEventListener('touchstart', e => {
   touchStartX = e.touches[0].clientX;
   touchStartY = e.touches[0].clientY;
-  e.preventDefault();
-}, { passive: false });
+}, { passive: true });
 
-canvas.addEventListener('touchend', e => {
+document.addEventListener('touchend', e => {
+  if (!running || paused) return;
   const dx = e.changedTouches[0].clientX - touchStartX;
   const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return; // tap troppo piccolo, ignora
+  if (Math.abs(dx) < 15 && Math.abs(dy) < 15) return;
 
   let d;
   if (Math.abs(dx) > Math.abs(dy)) {
@@ -302,8 +306,7 @@ canvas.addEventListener('touchend', e => {
   }
 
   if (d.x !== -dir.x || d.y !== -dir.y) nextDir = d;
-  e.preventDefault();
-}, { passive: false });
+}, { passive: true });
 </script>
 
 </body>
