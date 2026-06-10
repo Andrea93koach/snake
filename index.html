@@ -208,7 +208,7 @@ function draw() {
 
   snake.forEach((seg, i) => {
     const ratio = 1 - i / (snake.length + 4);
-    ctx.fillStyle = i === 0 ? '#86efac' : `hsl(142, 70%, ${20 + ratio * 30}%)`;
+    ctx.fillStyle = i === 0 ? '#c4b5fd' : `hsl(260, 70%, ${20 + ratio * 35}%)`;
     ctx.fillRect(seg.x * CELL + 1, seg.y * CELL + 1, CELL - 2, CELL - 2);
   });
 
